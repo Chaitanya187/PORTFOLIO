@@ -1,0 +1,103 @@
+.animated-cursor-container {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.animated-cursor-container.visible {
+    opacity: 1;
+}
+
+/* Hide default cursor globally */
+* {
+    cursor: none !important;
+}
+
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.8), 0 0 20px rgba(124, 58, 237, 0.4);
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    z-index: 9999;
+}
+
+.cursor-dot.hovering {
+    width: 4px;
+    height: 4px;
+    background: var(--accent-secondary);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 1), 0 0 30px rgba(6, 182, 212, 0.5);
+}
+
+.cursor-dot.clicking {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-tertiary);
+}
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(124, 58, 237, 0.5);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.3s ease,
+        background 0.3s ease;
+    z-index: 9998;
+}
+
+.cursor-ring.hovering {
+    width: 60px;
+    height: 60px;
+    border-color: rgba(6, 182, 212, 0.4);
+    background: rgba(6, 182, 212, 0.05);
+}
+
+.cursor-ring.clicking {
+    width: 28px;
+    height: 28px;
+    border-color: rgba(244, 63, 94, 0.6);
+}
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.06) 0%, transparent 70%);
+    z-index: 9997;
+    pointer-events: none;
+}
+
+@media (pointer: coarse) {
+    .animated-cursor-container {
+        display: none;
+    }
+
+    * {
+        cursor: auto !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .animated-cursor-container {
+        display: none;
+    }
+
+    * {
+        cursor: auto !important;
+    }
+}
